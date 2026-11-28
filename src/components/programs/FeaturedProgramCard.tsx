@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { FeaturedProgramData } from "@/lib/api/program";
 
 interface Props {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  program: any;
+  program: FeaturedProgramData;
   reverse?: boolean;
 }
 
@@ -23,24 +23,28 @@ export default function FeaturedProgramCard({
       bg-white
       p-8
       lg:grid-cols-2
-      ${
-        reverse
+      ${reverse
           ? "lg:[&>*:first-child]:order-2"
           : ""
-      }
+        }
       `}
     >
       {/* Image */}
 
-      <div className="relative h-[350px] overflow-hidden rounded-[32px]">
-
-        <Image
-          src={program.image}
-          alt={program.title}
-          fill
-          className="object-cover"
-        />
-
+      <div className="relative h-[350px] overflow-hidden rounded-[32px] bg-[#E7EDE8]">
+        {program.image ? (
+          <Image
+            src={program.image}
+            alt={program.title}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-[#155E4B]">
+            Image unavailable
+          </div>
+        )}
       </div>
 
       {/* Content */}
@@ -71,21 +75,17 @@ export default function FeaturedProgramCard({
 
         <div className="mt-8 flex flex-wrap gap-3">
 
-          {program.stats.map(
-            (item: string) => (
-              <div
-                key={item}
-                className="
-                rounded-full
-                border
-                px-4
-                py-2
-                text-sm
-                "
-              >
-                {item}
-              </div>
-            )
+          {program.stats.length > 0 && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {program.stats.map((item) => (
+                <div
+                  key={item}
+                  className="rounded-full border px-4 py-2 text-sm"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
           )}
 
         </div>

@@ -5,9 +5,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'scontent.fcgp27-1.fna.fbcdn.net',
+        hostname: 'ik.imagekit.io',
         port: '',
-        pathname: '/v/**',
+        pathname: '/**',
       },
             {
         protocol: 'https',

@@ -1,18 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import  {IconType} from 'react-icons'
+import type { ProgramCardData } from "@/lib/api/program";
 
 export default function ProgramCard({
   program,
 }: {
-  program: {
-    slug: string;
-    image: string;
-    category: string;
-    title: string;
-    description: string;
-  };
+  program: ProgramCardData;
 }) {
   return (
     <Link
