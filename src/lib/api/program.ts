@@ -145,3 +145,36 @@ export async function getProgramBySlug(
 
   return response.json();
 }
+
+
+export interface StoryListingData {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  image: string;
+  category: string;
+  author: string;
+  role: string;
+  programTitle: string;
+  programSlug: string;
+}
+
+export function getStoriesForListing(
+  programs: ApiProgram[]
+): StoryListingData[] {
+  return programs.flatMap((program) =>
+    (program.stories ?? []).map((story, index) => ({
+      id: `${program.slug}-${index}`,
+      title: story.title,
+      excerpt: story.description || story.content || "",
+      content: story.content || story.description || "",
+      image: story.image || program.cover_image || "",
+      category: program.category || "Community",
+      author: story.author || "",
+      role: story.role || "",
+      programTitle: program.title,
+      programSlug: program.slug,
+    }))
+  );
+}

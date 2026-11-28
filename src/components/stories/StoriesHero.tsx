@@ -1,7 +1,15 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 
-export default function StoriesHero() {
+interface StoriesHeroProps {
+  storyCount: number;
+  programCount: number;
+}
+
+export default function StoriesHero({
+  storyCount,
+  programCount,
+}: StoriesHeroProps) {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#155E4B] to-[#0B3D2F] py-28 lg:py-36">
       {/* Background Decorations */}
@@ -52,11 +60,11 @@ export default function StoriesHero() {
 
         {/* Quick Stats */}
 
-        <div className="mt-20 grid w-full max-w-5xl grid-cols-2 gap-6 rounded-3xl border border-white/10 bg-white/10 p-8 backdrop-blur md:grid-cols-4">
 
+        <div className="mt-20 grid w-full max-w-5xl grid-cols-2 gap-6 rounded-3xl border border-white/10 bg-white/10 p-8 backdrop-blur md:grid-cols-3">
           <div>
             <h3 className="text-3xl font-black text-white">
-              120+
+              {storyCount}
             </h3>
             <p className="mt-2 text-sm text-white/70">
               Stories Shared
@@ -65,32 +73,23 @@ export default function StoriesHero() {
 
           <div>
             <h3 className="text-3xl font-black text-white">
-              5K+
+              {programCount}
             </h3>
             <p className="mt-2 text-sm text-white/70">
-              Volunteers Inspired
+              Programs With Stories
             </p>
           </div>
 
           <div>
             <h3 className="text-3xl font-black text-white">
-              30+
+              Youth&apos;s Voice
             </h3>
             <p className="mt-2 text-sm text-white/70">
-              Community Projects
+              Creating Positive Change
             </p>
           </div>
-
-          <div>
-            <h3 className="text-3xl font-black text-white">
-              20+
-            </h3>
-            <p className="mt-2 text-sm text-white/70">
-              Districts Reached
-            </p>
-          </div>
-
         </div>
+
 
       </div>
     </section>
