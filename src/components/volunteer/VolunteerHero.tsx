@@ -134,7 +134,7 @@ export default function VolunteerHero() {
             <div className="relative overflow-hidden rounded-[40px] shadow-2xl">
 
               <Image
-                src="/images/volunteer/hero.jpg"
+                src="/team/vol.webp"
                 alt="Youth's Voice Volunteers"
                 width={700}
                 height={850}
