@@ -20,6 +20,10 @@ export const navLinks = [
     href: "/stories",
   },
   {
+    name: "News",
+    href: "/news",
+  },
+  {
     name: "Contact",
     href: "/contact",
   },
