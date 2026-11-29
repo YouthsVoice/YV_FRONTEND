@@ -26,7 +26,7 @@ export default function EventsHero() {
       {/* Background */}
 
       <Image
-        src="/events/events-hero.jpg"
+        src="/hero/hero.webp"
         alt="Youth's Voice Events"
         fill
         priority

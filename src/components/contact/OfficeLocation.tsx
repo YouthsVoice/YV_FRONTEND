@@ -1,5 +1,24 @@
 import { MapPin, Clock3, Navigation } from "lucide-react";
 
+
+
+function LocationMap() {
+  return (
+    <div className="relative w-full h-[400px] overflow-hidden rounded-xl">
+      <iframe
+        title="Youth's Voice Office Location"
+        src="https://maps.google.com/maps?width=600&height=400&hl=en&q=Level%206,%20Arufa%20House,%20Plot%20149,%20Road%201,%20Sugandha%20R/A,%20Chittagong,%20Bangladesh,%204000&t=&z=20&ie=UTF8&iwloc=B&output=embed"
+        width="100%"
+        height="100%"
+        style={{ border: 0 }}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+      />
+    </div>
+  );
+}
+
 export default function OfficeLocation() {
   return (
     <section className="bg-[#F8FAF9] py-24">
@@ -28,7 +47,7 @@ export default function OfficeLocation() {
 
           <div className="overflow-hidden rounded-[32px] border border-gray-200 bg-white shadow-lg">
 
-            {/* Replace with Google Maps iframe later */}
+            <LocationMap />
 
             <div className="flex h-[500px] items-center justify-center bg-gradient-to-br from-[#155E4B]/10 to-[#0F766E]/10">
 
@@ -88,8 +107,8 @@ export default function OfficeLocation() {
                   </h4>
 
                   <p className="mt-2 text-slate-600 leading-7">
-                    Chattogram,
-                    Bangladesh
+
+Level 6, Arufa House, Plot 149, Road 1, Sugandha R/A , Chittagong, Bangladesh, 4000
                   </p>
 
                 </div>

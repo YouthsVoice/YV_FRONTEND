@@ -56,11 +56,11 @@ export interface ProgramStoryData {
   name: string;
   program: string;
   programSlug: string;
+  category: string;
   image: string;
   quote: string;
   impact: string;
-}
-
+} 
 export async function getPrograms(): Promise<ApiProgram[]> {
   const response = await fetch(`${API_URL}/api/programs/`, {
     next: {
@@ -113,13 +113,13 @@ export function getProgramStories(
       name: story.author || story.title,
       program: program.title,
       programSlug: program.slug,
+      category: program.category || "Community",
       image: story.image || program.cover_image,
       quote: story.description || story.content || "",
       impact: story.role || "",
     }))
   );
 }
-
 
 export async function getProgramBySlug(
   slug: string

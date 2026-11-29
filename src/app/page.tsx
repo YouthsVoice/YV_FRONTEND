@@ -6,18 +6,30 @@ import ImpactStories from "@/components/home/ImpactStories";
 import DonationCTA from "@/components/home/DonationCTA";
 import MediaUpdates from "@/components/home/MediaUpdates";
 import Newsletter from "@/components/home/Newsletter";
+
 import { getHomeEvents } from "@/lib/api/event";
+import {
+  getPrograms,
+  toProgramCard,
+  getProgramStories,
+} from "@/lib/api/program";
 
 export default async function HomePage() {
-   const events = await getHomeEvents();
+  const [events, apiPrograms] = await Promise.all([
+    getHomeEvents(),
+    getPrograms(),
+  ]);
+
+  const programs = apiPrograms.map(toProgramCard);
+  const stories = getProgramStories(apiPrograms);
 
   return (
     <>
       <Hero />
       <ImpactStats />
-      <SignaturePrograms />
-      <VolunteerHub  events={events} />
-      <ImpactStories />
+      <SignaturePrograms programs={programs} />
+      <VolunteerHub events={events} />
+      <ImpactStories stories={stories} />
       <DonationCTA />
       <MediaUpdates />
       <Newsletter />

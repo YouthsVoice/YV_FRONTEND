@@ -10,19 +10,19 @@ const contactInfo = [
     icon: Mail,
     title: "Email Address",
     description: "For general inquiries and partnerships.",
-    value: "contact@youthsvoice.org",
+    value: "yvinfo@gmail.com",
   },
   {
     icon: Phone,
     title: "Phone Number",
     description: "Reach us during office hours.",
-    value: "+880 1XXX-XXXXXX",
+    value: "+8801841552446",
   },
   {
     icon: MapPin,
     title: "Office Address",
     description: "Visit our office in Chattogram.",
-    value: "Chattogram, Bangladesh",
+    value: "Level 6, Arufa House, Plot 149, Road 1, Sugandha R/A , Chittagong, Bangladesh, 4000",
   },
   {
     icon: Clock3,

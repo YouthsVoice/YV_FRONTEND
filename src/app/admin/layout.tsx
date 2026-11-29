@@ -5,14 +5,15 @@ import {
   FolderKanban,
   Plus,
   ExternalLink,
+  Newspaper,
 } from "lucide-react";
 
-export default  async function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-    
+
   return (
     <div className="min-h-screen bg-[#F8FAF9]">
       {/* Sidebar */}
@@ -76,6 +77,21 @@ export default  async function AdminLayout({
             >
               <Plus className="h-5 w-5" />
               Add Program
+            </Link>
+            <Link
+              href="/admin/news"
+              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-[#F8FAF9] hover:text-[#155E4B]"
+            >
+              <Newspaper className="h-5 w-5" />
+              News & Media
+            </Link>
+
+            <Link
+              href="/admin/news/new"
+              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-[#F8FAF9] hover:text-[#155E4B]"
+            >
+              <Plus className="h-5 w-5" />
+              Add News
             </Link>
           </nav>
 
