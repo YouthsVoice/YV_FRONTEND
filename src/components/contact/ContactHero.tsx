@@ -48,7 +48,7 @@ export default function ContactHero() {
             </h3>
 
             <p className="mt-3 text-white/70">
-              contact@youthsvoice.org
+              yvinfo@gmail.com
             </p>
 
           </div>
@@ -64,7 +64,7 @@ export default function ContactHero() {
             </h3>
 
             <p className="mt-3 text-white/70">
-              +880 1XXX-XXXXXX
+              +8801841552446
             </p>
 
           </div>
@@ -80,7 +80,7 @@ export default function ContactHero() {
             </h3>
 
             <p className="mt-3 text-white/70">
-              Chattogram, Bangladesh
+              Level 6, Arufa House, Plot 149, Road 1, Sugandha R/A , Chittagong, Bangladesh, 4000
             </p>
 
           </div>

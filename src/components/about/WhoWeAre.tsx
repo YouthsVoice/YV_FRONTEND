@@ -138,7 +138,7 @@ export default function WhoWeAre() {
             </div>
 
             <Link
-              href="/impact"
+              href="/programs"
               className="
               mt-10
               inline-flex
