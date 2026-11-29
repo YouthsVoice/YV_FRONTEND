@@ -8,6 +8,7 @@ import { API_URL, getTopEvent } from "@/lib/api/event";
 import { Event } from "@/types/events/event";
 
 import type { Metadata } from "next";
+import OngoingEvents from "@/components/events/OngoingEVENT";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +59,7 @@ export default async function EventsPage() {
       <EventsHero />
 
       {events && <FeaturedEvent event={events} />}
+      <OngoingEvents events={allEvents} />
 
       <UpcomingEvents events={allEvents} />
       <PastEvents events={allEvents} />

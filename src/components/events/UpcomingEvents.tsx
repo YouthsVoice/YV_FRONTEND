@@ -20,7 +20,7 @@ export default function UpcomingEvents({ events }: Props) {
 
   const upcomingEvents = useMemo(() => {
     const upcoming = events.filter(
-      (event) => event.status === "upcoming"
+      (event) => event.status === "upcoming" 
     );
 
     if (activeFilter === "All") {
