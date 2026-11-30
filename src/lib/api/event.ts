@@ -63,3 +63,17 @@ export async function getVolunteerEvents(): Promise<VoluntterEventType[]> {
 
   return response.json();
 }
+
+export async function getDonationEvents(): Promise<VoluntterEventType[]> {
+  const response = await fetch(`${API_URL}/api/events/donation/`, {
+    next: {
+      revalidate: 60,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch events");
+  }
+
+  return response.json();
+}
