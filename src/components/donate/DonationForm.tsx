@@ -88,6 +88,11 @@ const handleSubmit = async (e: React.FormEvent) => {
     setError("Please fill in all required fields.");
     return;
   }
+  if (
+    campaign.trim() === "" ){
+    setError("Please fill in all required fields.");
+    return;
+  }
 
   if (!API_URL) {
     setError("Backend API URL is not configured.");
