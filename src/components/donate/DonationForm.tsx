@@ -115,7 +115,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
   try {
     const response = await fetch(
-      `${API_URL}/s/api/donations/register/`,
+      `${API_URL}/api/donations/register/`,
       {
         method: "POST",
         headers: {
