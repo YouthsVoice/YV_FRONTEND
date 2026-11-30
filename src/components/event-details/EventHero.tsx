@@ -11,7 +11,9 @@ import {
   Share2,
 } from "lucide-react";
 
+
 import { Event } from "@/types/events/event";
+import ShareEventButton from "@/components/events/ShareEventButton";
 
 interface Props {
   event: Event;
@@ -115,7 +117,7 @@ export default function EventHero({ event }: Props) {
               <ArrowRight size={18} />
             </Link>
 
-            <button
+            <div
               className="
                 inline-flex
                 items-center
@@ -123,7 +125,7 @@ export default function EventHero({ event }: Props) {
                 rounded-2xl
                 border
                 border-white/30
-                bg-white/10
+                bg-green-600
                 px-8
                 py-4
                 font-semibold
@@ -132,10 +134,10 @@ export default function EventHero({ event }: Props) {
                 hover:bg-white/20
               "
             >
-              <Share2 size={18} />
-
-              Share Event
-            </button>
+<ShareEventButton
+  title="Fight Against Winter - Youth's Voice"
+/>
+            </div>
 
           </div>
 
