@@ -107,7 +107,7 @@ const handleSubmit = async (e: React.FormEvent) => {
           email: donor.email,
           phone: donor.phone,
           anonymous: donor.anonymous,
-          amount: donationAmount,
+          amount: (donationAmount).toString(),
 
           payment_method: paymentMethod,
         }),
@@ -115,7 +115,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
   try {
     const response = await fetch(
-      `${API_URL}/api/donations/register/`,
+      `${API_URL}/s/api/donations/register/`,
       {
         method: "POST",
         headers: {
@@ -128,7 +128,7 @@ const handleSubmit = async (e: React.FormEvent) => {
           email: donor.email,
           phone: donor.phone,
           anonymous: donor.anonymous,
-          amount: donationAmount,
+          amount: (donationAmount).toString(),
 
           payment_method: paymentMethod,
         }),
