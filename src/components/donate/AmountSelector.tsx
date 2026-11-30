@@ -137,7 +137,7 @@ export default function AmountSelector({
         </div>
 
         <p className="mt-3 text-sm text-gray-500">
-          Minimum donation: <strong>৳100</strong>
+          Minimum donation: <strong>৳10</strong>
         </p>
 
       </div>
