@@ -27,6 +27,7 @@ export interface DonorInformationData {
   anonymous: boolean;
 }
 import { VoluntterEventType } from "@/types/events/event";
+import toast from "react-hot-toast";
 
 interface VolunteerHubProps {
   events: VoluntterEventType[];
@@ -68,11 +69,17 @@ export default function DonationForm({
 const [isSubmitting, setIsSubmitting] = useState(false);
 const [error, setError] = useState("");
 const [success, setSuccess] = useState("");
+
 const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
 
   setError("");
   setSuccess("");
+    if (
+    campaign.trim() === "" ){
+    toast.error("Please select a campaign");
+    return;
+  }
 
   if (!campaign) {
     setError("Please select a campaign.");
@@ -85,17 +92,13 @@ const handleSubmit = async (e: React.FormEvent) => {
     !donor.phone.trim() ||
     !donor.anonymous 
   ) {
-    setError("Please fill in all required fields.");
-    return;
-  }
-  if (
-    campaign.trim() === "" ){
-    setError("Please fill in all required fields.");
+    toast.error("Please fill in all required fields.");
     return;
   }
 
+
   if (!API_URL) {
-    setError("Backend API URL is not configured.");
+    toast.error("Backend API URL is not configured.");
     return;
   }
 

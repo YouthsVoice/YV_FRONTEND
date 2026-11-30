@@ -3,7 +3,7 @@ import "./globals.css";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-
+import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
   title: "Youth's Voice - Let's create the revolution",
@@ -53,6 +53,19 @@ export default function RootLayout({
 
         <Footer />
       </body>
+      <Toaster
+          position="bottom-left"
+          reverseOrder={false}
+          toastOptions={{
+            duration: 6000,
+            style: {
+              borderRadius: "12px",
+              background: "#fff",
+              color: "#1e293b",
+              fontSize: "14px",
+            },
+          }}
+        />
     </html>
   );
 }
