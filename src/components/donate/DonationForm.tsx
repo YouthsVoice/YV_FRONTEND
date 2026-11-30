@@ -95,6 +95,23 @@ const handleSubmit = async (e: React.FormEvent) => {
   }
 
   setIsSubmitting(true);
+  console.log("Submitting donation:",{
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          event_slug: campaign,
+          full_name: donor.name,
+          email: donor.email,
+          phone: donor.phone,
+          anonymous: donor.anonymous,
+          amount: donationAmount,
+
+          payment_method: paymentMethod,
+        }),
+      })
 
   try {
     const response = await fetch(
@@ -111,7 +128,7 @@ const handleSubmit = async (e: React.FormEvent) => {
           email: donor.email,
           phone: donor.phone,
           anonymous: donor.anonymous,
-          amount: String(donationAmount),
+          amount: donationAmount,
 
           payment_method: paymentMethod,
         }),
