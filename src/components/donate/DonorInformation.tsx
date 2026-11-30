@@ -1,5 +1,5 @@
 "use client";
-
+import { useState } from "react";
 import { User, Mail, Phone } from "lucide-react";
 import type { DonorInformationData } from "./DonationForm";
 
@@ -21,6 +21,8 @@ export default function DonorInformation({
       [field]: value,
     });
   };
+
+  const [state, setState] = useState<boolean>(false);
 
   return (
     <section className="rounded-[32px] border border-gray-200 bg-white p-8 shadow-sm">
@@ -151,9 +153,9 @@ export default function DonorInformation({
 
           <input
             type="checkbox"
-            checked={donor.anonymous}
+            checked={state}
             onChange={(e) =>
-              updateField("anonymous", e.target.checked)
+              setState(e.target.checked)
             }
             className="mt-1 h-5 w-5 accent-[#155E4B]"
           />

@@ -56,7 +56,7 @@ export default function DonationForm({
       name: "",
       email: "",
       phone: "",
-      anonymous: false,
+      anonymous: true,
     });
 
   const donationAmount =
