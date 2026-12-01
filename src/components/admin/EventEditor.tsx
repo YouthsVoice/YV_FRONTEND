@@ -348,7 +348,7 @@ export default function EventEditor({
                     />
 
                     <Input
-                        label="Slug"
+                        label="Slug (Keep it empty for auto-generation)"
                         value={form.slug}
                         onChange={(value) =>
                             updateField("slug", value)
@@ -380,7 +380,7 @@ export default function EventEditor({
                     }
                 />
                 <ImageUploader
-                    label="Event Cover Image"
+                    label="Event Cover Image (1920 x 1080 px recommended)"
                     value={form.cover_image}
                     onChange={(url) => updateField("cover_image", url)}
                     folder="/youthsvoice/events/covers"
@@ -735,7 +735,7 @@ export default function EventEditor({
                 <div className="grid gap-6 md:grid-cols-2">
                     <div>
                         <label className="mb-2 block text-sm font-medium text-slate-700">
-                            Volunteer Sheet
+                            Volunteer Sheet (Keep it empty for auto-generation)
                         </label>
 
                         <div className="flex gap-2">
@@ -764,7 +764,7 @@ export default function EventEditor({
 
                     <div>
                         <label className="mb-2 block text-sm font-medium text-slate-700">
-                            Donation Sheet
+                            Donation Sheet (Keep it empty for auto-generation)
                         </label>
 
                         <div className="flex gap-2">

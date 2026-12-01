@@ -56,7 +56,7 @@ export default function NewEventPage() {
           Add New Event
         </h1>
         <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
-        <p className="text-sm text-amber-800">
+        <p className="text-md text-amber-800">
           <span className="font-semibold">Note:</span>{" "}
           When creating a new event, please do not add the slug, volunteer
           registration file ID, or Google Sheet ID. These will be generated
