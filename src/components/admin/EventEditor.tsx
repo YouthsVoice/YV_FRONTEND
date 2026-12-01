@@ -11,6 +11,7 @@ import {
 import Image from "next/image";
 import { API_URL } from "@/lib/api/event";
 import ImageUploader from "@/components/admin/ImageUploader";
+import { useRouter } from "next/navigation";
 
 
 interface Event {
@@ -134,6 +135,8 @@ export default function EventEditor({
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
+    const router = useRouter();
+const [isDeleting, setIsDeleting] = useState(false);
     const isNewEvent = !event.slug;
 
     const updateField = <K extends keyof Event>(
@@ -283,6 +286,50 @@ export default function EventEditor({
             ),
         }));
     };
+    const handleDelete = async () => {
+    if (isNewEvent || isDeleting) return;
+
+    const confirmed = window.confirm(
+        `Are you sure you want to delete "${event.title}"?\n\nThis action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    setIsDeleting(true);
+    setError("");
+    setSuccess("");
+
+    try {
+        const response = await fetch(
+            `${API_URL}/api/events/${event.slug}/`,
+            {
+                method: "DELETE",
+            }
+        );
+
+        if (!response.ok) {
+            const errorMessage = await response.text();
+
+            throw new Error(
+                errorMessage || "Failed to delete event."
+            );
+        }
+
+        router.push("/admin/events");
+        router.refresh();
+
+    } catch (error) {
+        console.error("Event deletion failed:", error);
+
+        setError(
+            error instanceof Error
+                ? error.message
+                : "Something went wrong while deleting the event."
+        );
+    } finally {
+        setIsDeleting(false);
+    }
+};
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -801,14 +848,32 @@ export default function EventEditor({
                     <ArrowLeft className="h-4 w-4" />
                     Back to Events
                 </Link>
+<div className="flex flex-wrap items-center gap-3">
 
-                <button
-                    type="submit"
-                    disabled={isSaving}
-                    className="rounded-lg bg-[#155E4B] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#114A3B] disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                    {isSaving ? "Saving..." : "Save Changes"}
-                </button>
+        {/* Delete Event */}
+        {!isNewEvent && (
+            <button
+                type="button"
+                onClick={handleDelete}
+                disabled={isDeleting || isSaving}
+                className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+                <Trash2 className="h-4 w-4" />
+                {isDeleting ? "Deleting..." : "Delete Event"}
+            </button>
+        )}
+
+        {/* Save Changes */}
+        <button
+            type="submit"
+            disabled={isSaving || isDeleting}
+            className="flex items-center gap-2 rounded-lg bg-[#155E4B] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#114A3B] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+            <Save className="h-4 w-4" />
+            {isSaving ? "Saving..." : "Save Changes"}
+        </button>
+
+    </div>
             </div>
         </form>
     );
