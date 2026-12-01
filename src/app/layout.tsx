@@ -52,8 +52,7 @@ export default function RootLayout({
         <main>{children}</main>
 
         <Footer />
-      </body>
-      <Toaster
+        <Toaster
           position="bottom-left"
           reverseOrder={false}
           toastOptions={{
@@ -66,6 +65,8 @@ export default function RootLayout({
             },
           }}
         />
+      </body>
+      
     </html>
   );
 }
