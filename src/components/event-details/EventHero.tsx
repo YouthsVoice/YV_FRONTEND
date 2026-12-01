@@ -135,7 +135,7 @@ export default function EventHero({ event }: Props) {
               "
             >
 <ShareEventButton
-  title="Fight Against Winter - Youth's Voice"
+  title={`${event.title} | Youth's Voice`}
 />
             </div>
 
