@@ -7,6 +7,7 @@ import {
   ExternalLink,
   Newspaper,
 } from "lucide-react";
+import AdminAuthGate from "@/components/admin/AdminAuthGate";
 
 export default async function AdminLayout({
   children,
@@ -14,7 +15,10 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
 
+
+
   return (
+    <AdminAuthGate>
     <div className="min-h-screen bg-[#F8FAF9]">
       {/* Sidebar */}
       <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 border-r border-slate-200 bg-white lg:block">
@@ -136,5 +140,6 @@ export default async function AdminLayout({
         <main className="p-4 md:p-8">{children}</main>
       </div>
     </div>
+    </AdminAuthGate>
   );
 }
