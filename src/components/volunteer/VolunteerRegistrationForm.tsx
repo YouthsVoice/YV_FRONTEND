@@ -36,6 +36,7 @@ export default function VolunteerRegistrationForm({
     occupation: "",
 
     tshirtSize: "",
+    veg: "",
 
     experience: "",
 
@@ -79,6 +80,7 @@ const handleSubmit = async (e: React.FormEvent) => {
     !form.department.trim() ||
     !form.occupation.trim() ||
     !form.tshirtSize ||
+    !form.veg ||
     !form.experience.trim() ||
     !form.emergencyName.trim() ||
     !form.emergencyPhone.trim()
@@ -113,6 +115,7 @@ const handleSubmit = async (e: React.FormEvent) => {
           institution: form.institution.trim(),
           department: form.department.trim(),
           occupation: form.occupation.trim(),
+          veg: form.veg,
 
           tshirt_size: form.tshirtSize,
           previous_experience: form.experience.trim(),
@@ -353,6 +356,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 }
                 className="rounded-2xl border border-gray-300 px-5 py-4 outline-none focus:border-[#155E4B]"
               />
+              
 
             </div>
 
@@ -394,6 +398,16 @@ const handleSubmit = async (e: React.FormEvent) => {
                 <option value="XXL">XXL</option>
 
               </select>
+              <select
+  required
+  value={form.veg}
+  onChange={(e) => updateField("veg", e.target.value)}
+  className="rounded-2xl border border-gray-300 px-5 py-4 outline-none focus:border-[#155E4B]"
+>
+  <option value="">Food Preference</option>
+  <option value="Veg">Vegetarian</option>
+  <option value="Non-Veg">Non-Vegetarian</option>
+</select>
 
               <select
                 required
