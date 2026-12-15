@@ -67,7 +67,7 @@ export async function generateMetadata({
   } catch {
     return {
       title: "Event Not Found | Youth's Voice",
-      description: "Explore events and initiatives by Youth's Voice.",
+      description: "Explore upcoming events, volunteering opportunities, and community initiatives by Youth's Voice.",
       robots: {
         index: false,
         follow: false,
@@ -75,64 +75,31 @@ export async function generateMetadata({
     };
   }
 
+  const title = `${event.title} | Youth's Voice`;
 
   const description = (
     event.description ||
     event.tagline ||
-    `Discover ${event.title}, an initiative by Youth's Voice.`
-  ).replace(/\s+/g, " ").slice(0, 160);
+    `Discover ${event.title}, an event organized by Youth's Voice in Bangladesh. Explore event details, schedule, location, and registration information.`
+  )
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
 
   const url = `${SITE_URL}/events/${event.slug}`;
 
-  // Make sure the image URL is absolute.
-  const image = event.cover_image.startsWith("http")
-    ? event.cover_image
-    : new URL(event.cover_image, SITE_URL).toString();
-
-const normalize = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-const title = normalize(event.title);
-const category = normalize(event.category);
-const location = normalize(event.location);
-
-const titleWords = title.split(" ").filter(Boolean);
-
-// Generate title variations and meaningful partial phrases
-const titleKeywords = [
-  title,
-  ...titleWords,
-  ...titleWords.map((_, index) =>
-    titleWords.slice(index).join(" ")
-  ),
-  ...titleWords.flatMap((_, index) =>
-    titleWords.slice(index, index + 2).length === 2
-      ? [titleWords.slice(index, index + 2).join(" ")]
-      : []
-  ),
-];
-
-const keywords = [
-  ...titleKeywords,
-  category,
-  location,
-  "youth's voice",
-  "youth's voice bangladesh",
-  "youth events bangladesh",
-  "youth volunteering",
-  "social impact bangladesh",
-].filter(Boolean);
-
-const uniqueKeywords = [...new Set(keywords.filter(Boolean))];
+  const image = event.cover_image
+    ? event.cover_image.startsWith("http")
+      ? event.cover_image
+      : new URL(event.cover_image, SITE_URL).toString()
+    : `${SITE_URL}/og-image.jpg`;
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
+
     description,
-    keywords: uniqueKeywords,
 
     alternates: {
       canonical: url,
@@ -160,6 +127,8 @@ const uniqueKeywords = [...new Set(keywords.filter(Boolean))];
       images: [
         {
           url: image,
+          width: 1200,
+          height: 630,
           alt: `${event.title} - Youth's Voice`,
         },
       ],
@@ -169,13 +138,13 @@ const uniqueKeywords = [...new Set(keywords.filter(Boolean))];
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: [
+        {
+          url: image,
+          alt: `${event.title} - Youth's Voice`,
+        },
+      ],
       creator: "@youthsvoice",
-    },
-
-    other: {
-      "og:site_name": SITE_NAME,
-      "og:image:alt": `${event.title} - Youth's Voice`,
     },
   };
 }
@@ -192,36 +161,63 @@ export default async function EventPage({ params }: Props) {
   const events = await getEvents();
 
   // Google Event structured data
-  const eventSchema = {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: event.title,
-    description: event.description || event.tagline,
-    image: [event.cover_image],
-    startDate: event.date,
-    location: {
-      "@type": "Place",
-      name: event.location,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: event.location,
-        addressCountry: "BD",
-      },
-    },
-    organizer: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-    url: `${SITE_URL}/events/${event.slug}`,
-    eventStatus:
-      event.status === "completed"
-        ? "https://schema.org/EventCompleted"
-        : event.status === "ongoing"
-          ? "https://schema.org/EventInProgress"
-          : "https://schema.org/EventScheduled",
-  };
+const eventSchema = {
+  "@context": "https://schema.org",
+  "@type": "Event",
 
+  name: event.title,
+  description: event.description || event.tagline,
+
+  image: event.cover_image
+    ? [
+        event.cover_image.startsWith("http")
+          ? event.cover_image
+          : new URL(event.cover_image, SITE_URL).toString(),
+      ]
+    : [`${SITE_URL}/og-image.jpg`],
+
+  startDate: event.date,
+
+  location: {
+    "@type": "Place",
+    name: event.location,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: event.location,
+      addressCountry: "BD",
+    },
+  },
+
+  organizer: {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+
+  url: `${SITE_URL}/events/${event.slug}`,
+
+  eventStatus:
+    event.status === "completed"
+      ? "https://schema.org/EventCompleted"
+      : event.status === "ongoing"
+        ? "https://schema.org/EventInProgress"
+        : "https://schema.org/EventScheduled",
+
+  eventAttendanceMode:
+    "https://schema.org/OfflineEventAttendanceMode",
+
+  ...(event.registration_link && {
+    offers: {
+      "@type": "Offer",
+      url: event.registration_link,
+      availability: event.available_seats > 0
+        ? "https://schema.org/InStock"
+        : "https://schema.org/SoldOut",
+      price: event.registration_fee ,
+      priceCurrency: "BDT",
+    },
+  }),
+};
   return (
     <>
       <script
