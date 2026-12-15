@@ -50,19 +50,21 @@ export default function FeaturedEvent({
         {/* Card */}
 
         <div className="overflow-hidden rounded-[40px] bg-white shadow-xl">
-          <div className="grid lg:grid-cols-2">
+          <div className="grid lg:grid-c-2">
 
             {/* Image */}
 
-            <div className="relative min-h-[500px]">
-              <Image
-                src={event.cover_image}
-                alt={event.title}
-                fill
-                priority
-                className="object-cover"
-              />
-            </div>
+            <div className="w-full overflow-hidden bg-gray-50">
+  <Image
+    src={event.cover_image}
+    alt={event.title}
+    width={1200}
+    height={800}
+    priority
+    sizes="(max-width: 1024px) 100vw, 50vw"
+    className="h-auto w-full object-contain"
+  />
+</div>
 
             {/* Content */}
 
@@ -94,9 +96,13 @@ export default function FeaturedEvent({
 
               {/* Description */}
 
-              <p className="mt-5 leading-8 text-gray-600">
-                {event.description}
-              </p>
+              <div className="relative mt-5">
+  <p className="line-clamp-3 leading-8 text-gray-600">
+    {event.description}
+  </p>
+
+  <div className="pointer-events-none absolute bottom-0 right-0 h-8 w-24 bg-gradient-to-l from-white via-white/90 to-transparent" />
+</div>
 
               {/* Details */}
 
@@ -124,7 +130,7 @@ export default function FeaturedEvent({
               <div className="mt-10 flex flex-wrap gap-4">
 
                 <Link
-                  href={`/events/${event.slug}`}
+                  href={`/volunteer`}
                   className="inline-flex items-center gap-2 rounded-2xl bg-[#155E4B] px-8 py-4 font-semibold text-white transition hover:bg-[#114A3B]"
                 >
                   Register Now
