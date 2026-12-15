@@ -117,6 +117,15 @@ export default function EventHero({ event }: Props) {
               <ArrowRight size={18} />
             </Link>
 
+                        <Link
+              href="/donate"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#1f91b4] px-8 py-4 font-semibold transition hover:bg-[#0a9191]"
+            >
+              Donate Now
+
+              <ArrowRight size={18} />
+            </Link>
+
             <div
               className="
                 inline-flex
