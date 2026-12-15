@@ -74,6 +74,8 @@ async function getNewsArticle(
   return article;
 }
 
+const SITE_URL = "https://youthsvoice.org";
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -83,21 +85,73 @@ export async function generateMetadata({
   if (!article) {
     return {
       title: "News Not Found | Youth's Voice",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
+  const title = `${article.title} | Youth's Voice`;
+
+  const description =
+    article.excerpt?.trim() ||
+    `Read ${article.title} on Youth's Voice. Discover the latest news, announcements, campaigns, and social impact stories.`;
+
+  const url = `${SITE_URL}/news/${article.slug}`;
+
   return {
-    title: `${article.title} | Youth's Voice`,
-    description: article.excerpt,
+    title,
+    description,
+
+    alternates: {
+      canonical: url,
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+      },
+    },
+
     openGraph: {
-      title: article.title,
-      description: article.excerpt,
+      type: "article",
+      locale: "en_BD",
+      url,
+      siteName: "Youth's Voice",
+      title,
+      description,
+      publishedTime: article.published_at,
+      authors: [
+        article.source_name || "Youth's Voice",
+      ],
+      section: categoryLabels[article.category],
+      images: article.cover_image
+        ? [
+            {
+              url: article.cover_image,
+              width: 1200,
+              height: 630,
+              alt: article.title,
+            },
+          ]
+        : [],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
       images: article.cover_image
         ? [article.cover_image]
         : [],
-      type: "article",
-      publishedTime: article.published_at,
     },
+
+    publisher: "Youth's Voice",
   };
 }
 
